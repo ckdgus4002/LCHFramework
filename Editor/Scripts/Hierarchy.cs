@@ -2,6 +2,9 @@
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+#if UNITY_6000_6_OR_NEWER
+using System.Reflection;
+#endif
 
 namespace LCHFramework.Editor
 {
@@ -17,8 +20,21 @@ namespace LCHFramework.Editor
         private static readonly string SqueezeWhenOverflowPrefsKey = $"{nameof(Hierarchy)}{nameof(SqueezeWhenOverflow)}";
         
         
-        private static bool Enabled { get => EditorPrefs.GetBool(EnabledPrefsKey, false); set => EditorPrefs.SetBool(EnabledPrefsKey, value); }
+        private static bool Enabled
+        {
+            get => EditorPrefs.GetBool(EnabledPrefsKey, false);
+            set
+            {
+                EditorPrefs.SetBool(EnabledPrefsKey, value);
+#if UNITY_6000_6_OR_NEWER
+                var useLegacyHierarchyProperty = typeof(EditorSettings).GetProperty("useLegacyHierarchy", BindingFlags.Static | BindingFlags.NonPublic);
+                if (value && useLegacyHierarchyProperty != null) useLegacyHierarchyProperty.SetValue(null, value);
+#endif
+            }
+        }
+        
         private static bool ShowActiveToggle { get => EditorPrefs.GetBool(ShowActiveTogglePrefsKey, true); set => EditorPrefs.SetBool(ShowActiveTogglePrefsKey, value); }
+        
         private static bool SqueezeWhenOverflow { get => EditorPrefs.GetBool(SqueezeWhenOverflowPrefsKey); set => EditorPrefs.SetBool(SqueezeWhenOverflowPrefsKey, value); }
         
         

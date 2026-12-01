@@ -30,6 +30,17 @@ namespace LCHFramework.Components.UI
         
         
         
+#if UNITY_EDITOR
+        protected override void Reset()
+        {
+            base.Reset();
+#else
+        protected virtual void Reset()
+        {
+#endif
+            Edges = (SafeAreaMode)~0;
+        }
+        
         protected override void Awake()
         {
             base.Awake();
