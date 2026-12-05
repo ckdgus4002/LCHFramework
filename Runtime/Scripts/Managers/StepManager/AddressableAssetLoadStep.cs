@@ -1,3 +1,5 @@
+// Copyright (c) 2026 LCH (ckdgus4002@gmail.com). All rights reserved.
+
 using System.Threading;
 using LCHFramework.Components;
 using LCHFramework.Extensions;

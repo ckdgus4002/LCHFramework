@@ -1,4 +1,6 @@
-﻿using LCHFramework.Extensions;
+﻿// Copyright (c) 2026 LCH (ckdgus4002@gmail.com). All rights reserved.
+
+using LCHFramework.Extensions;
 using UnityEditor;
 using UnityEngine;
 

@@ -1,4 +1,6 @@
-﻿Shader "Custom/LCHFramework/Outline"
+﻿// Copyright (c) 2026 LCH (ckdgus4002@gmail.com). All rights reserved.
+
+Shader "Custom/LCHFramework/Outline"
 {
     Properties
     {

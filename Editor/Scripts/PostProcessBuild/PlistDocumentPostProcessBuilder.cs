@@ -1,4 +1,6 @@
-﻿#if UNITY_IOS
+﻿// Copyright (c) 2026 LCH (ckdgus4002@gmail.com). All rights reserved.
+
+#if UNITY_IOS
 using UnityEditor;
 using UnityEditor.Callbacks;
 using UnityEditor.iOS.Xcode;

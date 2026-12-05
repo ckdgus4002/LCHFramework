@@ -1,3 +1,5 @@
+// Copyright (c) 2026 LCH (ckdgus4002@gmail.com). All rights reserved.
+
 using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;

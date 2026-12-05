@@ -1,4 +1,6 @@
-﻿using System;
+﻿// Copyright (c) 2026 LCH (ckdgus4002@gmail.com). All rights reserved.
+
+using System;
 using System.Collections;
 using UnityEngine;
 

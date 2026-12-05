@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿// Copyright (c) 2026 LCH (ckdgus4002@gmail.com). All rights reserved.
+
+using UnityEngine;
 #if !UNITY_6000_6_OR_NEWER
 using System;
 using LCHFramework.Attributes;

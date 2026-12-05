@@ -1,4 +1,6 @@
-﻿using UnityEditor;
+﻿// Copyright (c) 2026 LCH (ckdgus4002@gmail.com). All rights reserved.
+
+using UnityEditor;
 using UnityEngine;
 
 namespace LCHFramework.Attributes

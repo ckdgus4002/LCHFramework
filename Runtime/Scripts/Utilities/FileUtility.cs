@@ -1,3 +1,5 @@
+// Copyright (c) 2026 LCH (ckdgus4002@gmail.com). All rights reserved.
+
 namespace LCHFramework.Utilities
 {
     public enum FileUnit { B, KB, MB, GB, TB, PB, EB, }
