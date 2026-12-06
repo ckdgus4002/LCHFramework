@@ -21,7 +21,7 @@ namespace LCHFramework.Components
         protected abstract int GetRenderTextureWidth();
         
         protected abstract int GetRenderTextureHeight();
-
+        
         protected virtual int GetRenderTextureDepth() => 24;
         
         

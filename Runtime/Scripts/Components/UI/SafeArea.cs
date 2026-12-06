@@ -22,10 +22,10 @@ namespace LCHFramework.Components.UI
                 var rectTransform = (RectTransform)transform;
                 var width = LCHMonoBehaviour.GetWidth(transform);
                 result.x = rectTransform.anchorMin.x * width; // left
-                result.y = rectTransform.anchorMax.x * width; // right
+                result.y = (1 - rectTransform.anchorMax.x) * width; // right
                 var height = LCHMonoBehaviour.GetHeight(transform);
                 result.z = rectTransform.anchorMin.x * height; // top
-                result.w = rectTransform.anchorMax.x * height; // bottom
+                result.w = (1 - rectTransform.anchorMax.x) * height; // bottom
                 return result;
             }
         }
@@ -43,9 +43,9 @@ namespace LCHFramework.Components.UI
             Edges = (SafeAreaMode)~0;
         }
         
-        protected override void Awake()
+        protected override void OnEnable()
         {
-            base.Awake();
+            base.OnEnable();
             
             ReferenceOrientation = !LCHFramework.Instance.isPreferredLandscapeOrientation ? UnityEngine.ScreenOrientation.Portrait : UnityEngine.ScreenOrientation.LandscapeLeft;
         }

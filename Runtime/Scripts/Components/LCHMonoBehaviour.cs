@@ -15,13 +15,13 @@ namespace LCHFramework.Components
     public class LCHMonoBehaviour : MonoBehaviour, IDestroyGameObject
     {
         public static float GetWidth(Transform transform) => transform is RectTransform rectTransform ? Math.Abs(rectTransform.rect.size.x * rectTransform.lossyScale.x)
-            : transform.TryGetComponent<Renderer>(out var result1) ? Math.Abs(result1.bounds.size.x * transform.lossyScale.x)
-            : transform.TryGetComponent<Collider>(out var result2) ? Math.Abs(result2.bounds.size.x * transform.lossyScale.x)
+            : transform.TryGetComponent<Renderer>(out var result1) ? Math.Abs(result1.bounds.size.x)
+            : transform.TryGetComponent<Collider>(out var result2) ? Math.Abs(result2.bounds.size.x)
             : -1;
         
         public static float GetHeight(Transform transform) => transform is RectTransform rectTransform ? Math.Abs(rectTransform.rect.size.y * rectTransform.lossyScale.y)
-            : transform.TryGetComponent<Renderer>(out var result1) ? Math.Abs(result1.bounds.size.y * transform.lossyScale.y)
-            : transform.TryGetComponent<Collider>(out var result2) ? Math.Abs(result2.bounds.size.y * transform.lossyScale.y)
+            : transform.TryGetComponent<Renderer>(out var result1) ? Math.Abs(result1.bounds.size.y)
+            : transform.TryGetComponent<Collider>(out var result2) ? Math.Abs(result2.bounds.size.y)
             : -1;
         
         public static bool TryFindObjectsByType<T>(out T[] result) where T : Object
