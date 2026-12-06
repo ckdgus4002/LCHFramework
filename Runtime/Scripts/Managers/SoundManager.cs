@@ -9,7 +9,6 @@ using UniRx;
 using UnityEngine;
 
 // ReSharper disable StaticMemberInGenericType
-
 namespace LCHFramework.Managers
 {
     public enum AudioPlayType
@@ -120,6 +119,12 @@ namespace LCHFramework.Managers
         protected virtual void OnVolumeChanged(string prefsKey, float volume) => PlayerPrefsUtility.SetFloat(prefsKey, volume);
         
         
+        
+        public async Awaitable<SoundPlayResult> PlayAsync(string audioClipAddress, string audioSourcePoolName = DefaultAudioSourcePoolName, AudioPlayType audioPlayType = DefaultAudioPlayType, float volume = DefaultVolume, bool loop = DefaultLoop, Vector3? position = null, bool canFadeAudioSourceVolume = false)
+        {
+            var audioClip = await AddressablesLoadManager<AudioClip>.LoadAssetAsync(audioClipAddress);
+            return Play(audioClip, audioSourcePoolName, audioPlayType, volume, loop, position, canFadeAudioSourceVolume);
+        }
         
         public SoundPlayResult Play(string audioClipAddress, string audioSourcePoolName = DefaultAudioSourcePoolName, AudioPlayType audioPlayType = DefaultAudioPlayType, float volume = DefaultVolume, bool loop = DefaultLoop, Vector3? position = null, bool canFadeAudioSourceVolume = false)
         {
