@@ -1,6 +1,6 @@
 # LCHFramework
 
-<img width="720" alt="LCHFramework" src="Documentation~/Images/LCHFramework.png">
+<img width="604" alt="LCHFramework" src="https://github.com/user-attachments/assets/b94f153b-67da-471b-9ba6-618c9d57f7ab">
 
 ### 설치 방법
 https://openupm.com/packages/kr.lch.lchframework/#modal-manualinstallation
