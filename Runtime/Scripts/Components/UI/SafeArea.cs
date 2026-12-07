@@ -46,6 +46,8 @@ namespace LCHFramework.Components.UI
         protected override void OnEnable()
         {
             base.OnEnable();
+
+            if (!UnityEngine.Application.isPlaying) return;
             
             ReferenceOrientation = !LCHFramework.Instance.isPreferredLandscapeOrientation ? UnityEngine.ScreenOrientation.Portrait : UnityEngine.ScreenOrientation.LandscapeLeft;
         }
