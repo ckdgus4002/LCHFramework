@@ -1,3 +1,5 @@
+<img width="720" alt="LCHFramework" src="Documentation~/Images/LCHFramework.png">
+
 ### 설치 방법
 https://openupm.com/packages/kr.lch.lchframework/#modal-manualinstallation
 
