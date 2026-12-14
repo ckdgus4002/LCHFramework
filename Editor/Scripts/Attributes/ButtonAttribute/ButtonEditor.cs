@@ -17,8 +17,11 @@ namespace LCHFramework.Editor.Attributes
         public override void OnInspectorGUI()
         {
             base.OnInspectorGUI();
+            
             DrawButtonsInspector(serializedObject.targetObjects);
         }
+        
+        
         
         private void DrawButtonsInspector(Object[] objects)
         {
@@ -29,7 +32,7 @@ namespace LCHFramework.Editor.Attributes
             foreach (var methodInfo in TypeUtility<ButtonAttribute>.GetMethodInfos(targetType))
             {
                 var buttonAttribute = methodInfo.GetCustomAttribute<ButtonAttribute>(true);
-                buttonAttribute.labelName = string.IsNullOrEmpty(buttonAttribute.labelName) ? methodInfo.Name : buttonAttribute.labelName;
+                buttonAttribute!.labelName = string.IsNullOrEmpty(buttonAttribute.labelName) ? methodInfo.Name : buttonAttribute.labelName;
                 // buttonAttribute.methodInfo = methodInfo;
                 buttonAttribute.methodInfo = TypeUtility.GetMethodInfo(targetType, methodInfo.Name, methodInfo.GetParameters().Select(r => r.ParameterType).ToArray()) ?? methodInfo;
                 if (!GUILayout.Button(buttonAttribute.labelName)) continue;
