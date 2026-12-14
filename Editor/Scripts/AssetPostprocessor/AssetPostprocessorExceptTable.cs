@@ -8,12 +8,21 @@ using LCHFramework.Editor.Utilities;
 using LCHFramework.Extensions;
 using UnityEditor;
 using UnityEngine;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework.Editor
 {
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
     [CreateAssetMenu(fileName = nameof(AssetPostprocessorExceptTable), menuName = "Scriptable Objects/LCHFramework/Asset Postprocessor Except Table")]
-    public class AssetPostprocessorExceptTable : ScriptableObject
+    public partial class AssetPostprocessorExceptTable : ScriptableObject
     {
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         public static readonly ExceptAssetPrefix[] GlobalExceptAssetPathPrefix = { new("Assets/Editor Default Resources"), new("Assets/Packages"), new("Assets/Plugins") };
         
         

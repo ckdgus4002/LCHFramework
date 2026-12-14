@@ -5,10 +5,16 @@ using System.Collections.Generic;
 using System.Reflection;
 using LCHFramework.Extensions;
 using UnityEditor;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework.Editor
 {
-    public class Application
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
+    public partial class Application
     {
         public static Assembly Assembly => _assembly ??= typeof(Application).Assembly;
         private static Assembly _assembly;

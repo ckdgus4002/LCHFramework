@@ -5,11 +5,17 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Random = System.Random;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework.Extensions
 {
     public static class IEnumerableExtension
     {
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         private static readonly Random Random = new();
         public static T Pick<T>(this IEnumerable<T> enumerable)
         {

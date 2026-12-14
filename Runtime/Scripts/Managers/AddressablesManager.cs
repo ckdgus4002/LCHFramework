@@ -10,10 +10,16 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.AddressableAssets.ResourceLocators;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.ResourceManagement.Exceptions;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework.Managers
 {
-    public static class AddressablesManager
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
+    public static partial class AddressablesManager
     {
         private static bool CanRemoteProcess => !IsRemoteCatalog || NetworkReachability.NotReachable != UnityEngine.Application.internetReachability;
         

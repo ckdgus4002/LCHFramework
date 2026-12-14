@@ -4,6 +4,9 @@ using System;
 using LCHFramework.Components;
 using UnityEngine;
 using Object = UnityEngine.Object;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework.Managers
 {
@@ -40,7 +43,10 @@ namespace LCHFramework.Managers
         public virtual bool IsDestroyPrevInstance => true;
     }
     
-    public class MonoSingleton<T> : AbstractMonoSingleton where T : MonoSingleton<T>
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
+    public partial class MonoSingleton<T> : AbstractMonoSingleton where T : MonoSingleton<T>
     {
         public static bool InstanceIsNull => Instance is null;
         

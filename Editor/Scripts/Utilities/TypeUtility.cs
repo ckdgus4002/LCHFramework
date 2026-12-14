@@ -5,11 +5,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using UnityEditor;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework.Editor.Utilities
 {
-    public class TypeUtility<T> where T : Attribute
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
+    public partial class TypeUtility<T> where T : Attribute
     {
+        // ReSharper disable once StaticMemberInGenericType
         private static readonly Dictionary<Type, List<MethodInfo>> _methodInfos = new();
         public static List<MethodInfo> GetMethodInfos(Type type)
         {

@@ -16,10 +16,16 @@ using UnityEngine.iOS;
 using UnityEditor;
 using UnityEditor.Recorder;
 #endif
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework
 {
-    public static class Application
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
+    public static partial class Application
     {
         public static Version version => _version ??= new Version(UnityEngine.Application.version);
         private static Version _version;

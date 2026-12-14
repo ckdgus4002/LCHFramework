@@ -1,10 +1,16 @@
 // Copyright (c) 2026 LCH (ckdgus4002@gmail.com). All rights reserved.
 
 using System;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework.Managers
 {
-    public class Singleton<T> : ISingleton, IDisposable where T : Singleton<T>
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
+    public partial class Singleton<T> : ISingleton, IDisposable where T : Singleton<T>
     {
         public static bool InstanceIsNull => Instance is null;
         

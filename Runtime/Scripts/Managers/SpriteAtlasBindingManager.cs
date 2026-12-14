@@ -4,10 +4,16 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.U2D;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework.Managers
 {
-    internal class SpriteAtlasBindingManager
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
+    internal partial class SpriteAtlasBindingManager
     {
         private static readonly Dictionary<string, SpriteAtlas> SpriteAtlases = new();
         

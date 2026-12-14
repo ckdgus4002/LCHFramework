@@ -7,10 +7,16 @@ using UnityEngine;
 #if UNITY_6000_6_OR_NEWER
 using System.Reflection;
 #endif
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework.Editor
 {
-    public class Hierarchy
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
+    public partial class Hierarchy
     {
         private const string MenuItemRootPath = LCHFramework.MenuItemRootPath + "/" + nameof(Hierarchy);
         private const string EnabledMenuItemPath = MenuItemRootPath + "/" + nameof(Enabled);

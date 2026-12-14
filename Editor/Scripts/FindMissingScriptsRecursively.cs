@@ -8,16 +8,16 @@ namespace LCHFramework.Editor
 {
     public class FindMissingScriptsRecursively : EditorWindow
     {
-        private static int _componentNumber;
-        private static int _gameObjectNumber;
-        private static int _missingScriptNumber;
+        private int _componentNumber;
+        private int _gameObjectNumber;
+        private int _missingScriptNumber;
 
         
         
         [MenuItem(LCHFramework.MenuItemRootPath + "/" + "Find Missing Scripts Recursively")]
         public static void ShowWindow() => GetWindow(typeof(FindMissingScriptsRecursively));
         
-        private static void FindInSelectedGameObjects()
+        private void FindInSelectedGameObjects()
         {
             _gameObjectNumber = 0;
             _componentNumber = 0;
@@ -27,7 +27,7 @@ namespace LCHFramework.Editor
             Debug.Log($"Searched {_gameObjectNumber} GameObjects, {_componentNumber} components, found {_missingScriptNumber} missing");
         }
         
-        private static void FindAll()
+        private void FindAll()
         {
             _componentNumber = 0;
             _gameObjectNumber = 0;
@@ -42,7 +42,7 @@ namespace LCHFramework.Editor
             Debug.Log($"Searched {_gameObjectNumber} GameObjects, {_componentNumber} components, found {_missingScriptNumber} missing");
         }
         
-        private static void FindInGameObject(GameObject gameObject)
+        private void FindInGameObject(GameObject gameObject)
         {
             _gameObjectNumber++;
             var components = gameObject.GetComponents<Component>();

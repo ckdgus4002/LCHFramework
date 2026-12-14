@@ -7,6 +7,9 @@ using LCHFramework.Extensions;
 using LCHFramework.Utilities;
 using UniRx;
 using UnityEngine;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 // ReSharper disable StaticMemberInGenericType
 namespace LCHFramework.Managers
@@ -21,7 +24,10 @@ namespace LCHFramework.Managers
         SkippableAudio, 
     }
     
-    public struct SoundPlayResult
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
+    public partial struct SoundPlayResult
     {
         public static SoundPlayResult fail = new() { isFail = true };
         
@@ -35,7 +41,10 @@ namespace LCHFramework.Managers
     {
     }
     
-    public class SoundManager<T> : MonoSingleton<T> where T : SoundManager<T>
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
+    public partial class SoundManager<T> : MonoSingleton<T> where T : SoundManager<T>
     {
         public const string Bgm = "Bgm";
         public const string Narration = "Narration";
@@ -46,10 +55,21 @@ namespace LCHFramework.Managers
         public const bool DefaultLoop = false;
         public const float FadeDuration = 1f;
         private const string MasterVolumePrefsKey = "MasterVolume";
+
+        // Keep the fixed channel map. Awake reloads volumes from PlayerPrefs each session.
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         private static readonly Dictionary<string, string> LocalVolumesPrefsKey = new() { { Bgm, $"{Bgm}Volume" }, { Narration, $"{Narration}Volume" }, { Sfx, $"{Sfx}Volume" }, };
         
         
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         public static readonly ReactiveProperty<float> MasterVolume = new();
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         public static readonly Dictionary<string, ReactiveProperty<float>> LocalVolumes = new() { { Bgm, new ReactiveProperty<float>() }, { Narration, new ReactiveProperty<float>() }, { Sfx, new ReactiveProperty<float>() }, };
         
         

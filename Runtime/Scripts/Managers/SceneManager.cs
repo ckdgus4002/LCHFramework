@@ -13,6 +13,9 @@ using UnityEngine.AddressableAssets.ResourceLocators;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.ResourceManagement.ResourceProviders;
 using UnityEngine.U2D;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework.Managers
 {
@@ -28,7 +31,10 @@ namespace LCHFramework.Managers
         ScreenFadeUI,
     }
     
-    public static class SceneManager
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
+    public static partial class SceneManager
     {
         private static string GetErrorMessage(params object[] args) => string.Format("{0} (이)가 발생하였습니다. 앱을 재시작해주세요.", args);
         

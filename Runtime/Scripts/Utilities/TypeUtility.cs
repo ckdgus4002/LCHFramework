@@ -4,10 +4,16 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework.Utilities
 {
-    public class TypeUtility
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
+    public partial class TypeUtility
     {
         public const BindingFlags MaxBindingFlags = (BindingFlags)62;
         

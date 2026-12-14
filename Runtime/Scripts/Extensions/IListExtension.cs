@@ -2,11 +2,17 @@
 
 using System;
 using System.Collections.Generic;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework.Extensions
 {
     public static class IListExtension
     {
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         private static readonly Random _shuffle = new();
         public static void Shuffle<T>(this IList<T> list)
         {

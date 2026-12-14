@@ -7,10 +7,16 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.U2D;
 using Object = UnityEngine.Object;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework.Managers
 {
-    public static class AddressablesLoadManager<T> where T : Object
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
+    public static partial class AddressablesLoadManager<T> where T : Object
     {
         private static readonly Dictionary<string, AsyncOperationHandle<T>> LoadedAssets = new();
         

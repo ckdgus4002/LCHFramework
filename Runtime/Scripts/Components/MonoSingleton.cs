@@ -12,11 +12,17 @@ using SceneManager = UnityEngine.SceneManagement.SceneManager;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace LCHFramework.Components
 {
     [DefaultExecutionOrder(EventSystemExecutionOrder - 1)]
-    public sealed class MonoSingleton : AbstractMonoSingleton
+#if UNITY_6000_5_OR_NEWER
+    [AutoStaticsCleanup]
+#endif
+    public sealed partial class MonoSingleton : AbstractMonoSingleton
     {
         public const bool IsDestroyNotMonoSingletonByType = true;
         private const int EventSystemExecutionOrder = -1000;
