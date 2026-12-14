@@ -1,4 +1,5 @@
 .vs/
 .idea/
+*.gen.csproj/
 Runtime/Scripts/Managers/SceneManager/LoadScene.unity
 Runtime/Scripts/Managers/SceneManager/LoadScene.unity.meta
