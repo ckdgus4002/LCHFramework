@@ -30,7 +30,7 @@ namespace LCHFramework
 #endif
         
         
-        [RuntimeInitializeOnLoadMethod]
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void RuntimeInitializeOnLoadMethod()
         {
             var lchFrameworkOrNull = Resources.Load<LCHFramework>(nameof(LCHFramework));
