@@ -22,16 +22,20 @@ namespace LCHFramework.Managers
         
         protected virtual bool? IsPreferredLandscapeOrientation => LCHFramework.InstanceIsNull ? null : LCHFramework.Instance.isPreferredLandscapeOrientation;
         
+#if UNITY_6000_7_OR_NEWER
         private bool DeviceOrientationSensorCurrentIsNull => DeviceOrientationSensor.current == null;
+#endif
         
         
         
+#if UNITY_6000_7_OR_NEWER
         protected override void OnEnable()
         {
             base.OnEnable();
             
             if (!DeviceOrientationSensorCurrentIsNull) InputSystem.EnableDevice(DeviceOrientationSensor.current);
         }
+#endif
         
         protected virtual void Update()
         {
@@ -40,11 +44,19 @@ namespace LCHFramework.Managers
                 var orientationIndex = (int)UnityEngine.Screen.orientation;
                 SetScreenOrientation((int)ScreenOrientation.LandscapeRight < orientationIndex ? Value.Value : (ScreenOrientation)orientationIndex);
             }
+#if UNITY_6000_7_OR_NEWER
             else if (!UnityEngine.Application.isEditor && !DeviceOrientationSensorCurrentIsNull)
             {
                 var orientationIndex = (int)DeviceOrientationSensor.current.orientation.ReadValue();
                 SetScreenOrientation((int)ScreenOrientation.LandscapeRight < orientationIndex ? Value.Value : (ScreenOrientation)orientationIndex);
             }
+#else
+            else if (!UnityEngine.Application.isEditor)
+            {
+                var orientationIndex = (int)Input.deviceOrientation;
+                SetScreenOrientation((int)ScreenOrientation.LandscapeRight < orientationIndex ? Value.Value : (ScreenOrientation)orientationIndex);
+            }
+#endif
             else
             {
                 var screenAspectRatio = Screen.AspectRatio;
@@ -56,12 +68,14 @@ namespace LCHFramework.Managers
             }
         }
         
+#if UNITY_6000_7_OR_NEWER
         protected override void OnDisable()
         {
             base.OnDisable();
             
             if (!DeviceOrientationSensorCurrentIsNull) InputSystem.DisableDevice(DeviceOrientationSensor.current);
         }
+#endif
         
         
         
