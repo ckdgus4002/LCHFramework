@@ -128,8 +128,10 @@ namespace LCHFramework.Components
         public virtual int GetEndDragSortingOrder() => beginDragSortingOrder;
         
         public virtual Vector3 GetMousePosition(PointerEventData eventData)
-            => RootCanvasOrNull == null || RootCanvasOrNull.renderMode == RenderMode.ScreenSpaceOverlay ? Input.mousePosition
-            : RootCanvasOrNull.worldCamera.ScreenToWorldPoint(eventData.position);
+        {
+            var canvas = RootCanvasOrNull;
+            return eventData.GetMousePosition(canvas, canvas.worldCamera);
+        }
         
         private int GetOverlapsInteractionAreaIndex()
         {

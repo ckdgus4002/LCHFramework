@@ -7,10 +7,10 @@ namespace LCHFramework.Extensions
 {
     public static class PointerEventDataExtension
     {
-        public static Vector3 GetMousePosition(this PointerEventData eventData, Canvas canvas, Camera camera)
-            => canvas.renderMode == RenderMode.ScreenSpaceOverlay 
+        public static Vector3 GetMousePosition(this PointerEventData eventData, Canvas canvasOrNull = null, Camera cameraOrNull = null)
+            => canvasOrNull == null || cameraOrNull == null || canvasOrNull.renderMode == RenderMode.ScreenSpaceOverlay 
             ? eventData.position
-            : camera.ScreenToWorldPoint(eventData.position)
+            : cameraOrNull.ScreenToWorldPoint(eventData.position)
             ;
     }
 }
