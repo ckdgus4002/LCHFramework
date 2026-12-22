@@ -2,6 +2,7 @@
 
 using UniRx;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace LCHFramework.Managers
 {
@@ -21,29 +22,45 @@ namespace LCHFramework.Managers
         
         protected virtual bool? IsPreferredLandscapeOrientation => LCHFramework.InstanceIsNull ? null : LCHFramework.Instance.isPreferredLandscapeOrientation;
         
+        private bool DeviceOrientationSensorCurrentIsNull => DeviceOrientationSensor.current == null;
         
+        
+        
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            
+            if (!DeviceOrientationSensorCurrentIsNull) InputSystem.EnableDevice(DeviceOrientationSensor.current);
+        }
         
         protected virtual void Update()
         {
-            var screenAspectRatio = Screen.AspectRatio;
-            switch (UnityEngine.Application.isEditor)
+            if (!UnityEngine.Application.isEditor && UnityEngine.Screen.orientation != UnityEngine.ScreenOrientation.AutoRotation)
             {
-                case true:
-                {
-                    var isScreenAspectRatioOne = Mathf.Approximately(screenAspectRatio, 1);
-                    var isPreferredLandscapeOrientation = IsPreferredLandscapeOrientation;
-                    SetScreenOrientation(screenAspectRatio < 1 || (isScreenAspectRatioOne && isPreferredLandscapeOrientation != null && !(bool)isPreferredLandscapeOrientation) ? ScreenOrientation.Portrait
-                        : isScreenAspectRatioOne && isPreferredLandscapeOrientation == null ? ScreenOrientation.Unknown
-                        : ScreenOrientation.LandscapeLeft);
-                    break;
-                }
-                case false:
-                {
-                    var orientationIndex = UnityEngine.Screen.orientation != UnityEngine.ScreenOrientation.AutoRotation ? (int)UnityEngine.Screen.orientation : (int)Input.deviceOrientation;
-                    SetScreenOrientation((int)ScreenOrientation.LandscapeRight < orientationIndex ? Value.Value : (ScreenOrientation)orientationIndex);
-                    break;
-                }
+                var orientationIndex = (int)UnityEngine.Screen.orientation;
+                SetScreenOrientation((int)ScreenOrientation.LandscapeRight < orientationIndex ? Value.Value : (ScreenOrientation)orientationIndex);
             }
+            else if (!UnityEngine.Application.isEditor && !DeviceOrientationSensorCurrentIsNull)
+            {
+                var orientationIndex = (int)DeviceOrientationSensor.current.orientation.ReadValue();
+                SetScreenOrientation((int)ScreenOrientation.LandscapeRight < orientationIndex ? Value.Value : (ScreenOrientation)orientationIndex);
+            }
+            else
+            {
+                var screenAspectRatio = Screen.AspectRatio;
+                var isScreenAspectRatioOne = Mathf.Approximately(screenAspectRatio, 1);
+                var isPreferredLandscapeOrientation = IsPreferredLandscapeOrientation;
+                SetScreenOrientation(screenAspectRatio < 1 || (isScreenAspectRatioOne && isPreferredLandscapeOrientation != null && !(bool)isPreferredLandscapeOrientation) ? ScreenOrientation.Portrait
+                    : isScreenAspectRatioOne && isPreferredLandscapeOrientation == null ? ScreenOrientation.Unknown
+                    : ScreenOrientation.LandscapeLeft);
+            }
+        }
+        
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+            
+            if (!DeviceOrientationSensorCurrentIsNull) InputSystem.DisableDevice(DeviceOrientationSensor.current);
         }
         
         
