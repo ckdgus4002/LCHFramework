@@ -10,6 +10,7 @@ using LCHFramework.Utilities;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace LCHFramework.Components.UI
@@ -147,7 +148,7 @@ namespace LCHFramework.Components.UI
         public void OnDrag(PointerEventData eventData)
         {
             var buttonIsClicked = eventData.pointerCurrentRaycast.gameObject == rotateButton.gameObject;
-            if (Input.touchCount < 2)
+            if (InputSystemUtility.GetIsPressedThisFramePointerPositions().Count < 2)
             {
                 if (!buttonIsClicked && !GestureTypeUtils.IsRotate(GestureType))
                 {
@@ -171,7 +172,7 @@ namespace LCHFramework.Components.UI
         // public void OnDrag(params Touch[] touches)
         // {
         //     var pointerPositionDelta = GetPointerPositionDelta(2, touches.Select(item => item.position).ToArray(), touches.Select(item => item.deltaPosition).ToArray()); 
-        //     _OnDrag(2, () => .1f <= pointerPositionDelta.y, () => InViewPort(touches.Select(item => (Vector3)item.position).ToArray()), pointerPositionDelta);
+        //     _OnDrag(2, () => .1f <= pointerPositionDelta.y, /*() => */InViewPort(touches.Select(item => (Vector3)item.position).ToArray()), pointerPositionDelta);
         // }
         
         private Vector2 GetPointerPositionDelta(int touchCount, Vector2[] positions, Vector2[] positionsDelta)
@@ -227,12 +228,12 @@ namespace LCHFramework.Components.UI
         
         public void OnEndDrag(PointerEventData eventData)
         {
-            if (Input.touchCount < 2) _OnEndDrag();
+            if (InputSystemUtility.GetIsPressedThisFramePointerPositions().Count < 2) _OnEndDrag();
         }
         
         // public void OnEndDrag()
         // {
-        //     if (2 <= Input.touchCount) _OnEndDrag();
+        //     if (2 <= InputSystemUtility.GetIsPressedThisFramePointerPositions().Count) _OnEndDrag();
         // }
         
         private Coroutine _onEndDrag;
@@ -274,6 +275,19 @@ namespace LCHFramework.Components.UI
             }
         }
         
+        
+        
+        private void Initialize()
+        {
+            GestureType = Gesture.Type.None;
+            PrevVelocity = Vector3.zero;
+            Velocity = Vector3.zero;
+            TotalVelocity = Vector3.zero;
+            
+            if (_onEndDrag != null) StopCoroutine(_onEndDrag);
+            _onEndDrag = null;
+        }
+        
         private Vector3 RoundIfNonZero(Vector3 v, float dist)
         {
             v.x = Mathf.Approximately(v.x, 0) ? v.x : v.x.Round(dist);
@@ -298,17 +312,6 @@ namespace LCHFramework.Components.UI
             return v;
         }
         
-        private void Initialize()
-        {
-            GestureType = Gesture.Type.None;
-            PrevVelocity = Vector3.zero;
-            Velocity = Vector3.zero;
-            TotalVelocity = Vector3.zero;
-            
-            if (_onEndDrag != null) StopCoroutine(_onEndDrag);
-            _onEndDrag = null;
-        }
-        
         private void RotateTarget(Vector3 eulers)
         {
             if (target != null) target.Rotate(eulers, Space.World);
@@ -319,9 +322,7 @@ namespace LCHFramework.Components.UI
         public class Gesture
         {
             public Type value = Type.None;
-
-
-        
+            
             public enum Type
             {
                 None = -1,

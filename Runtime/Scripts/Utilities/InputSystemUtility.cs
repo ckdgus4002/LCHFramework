@@ -14,6 +14,8 @@ namespace LCHFramework.Utilities
         
         public static bool TryGetIsPressedPointerOrNull(out Pointer result) => (result = GetIsPressedPointerOrNull()) != null;
         
+        public static bool TryGetIsPressedThisFramePointerPositions(out List<(Pointer, Vector2)> result) => (result = GetIsPressedThisFramePointerPositions()).Exists();
+        
         public static bool TryGetWasReleasedThisFramePointerOrNull(out Pointer result) => (result = GetWasReleasedThisFramePointerOrNull()) != null;
         
         public static bool TryGetWasReleasedThisFramePointerPositions(out List<(Pointer, Vector2)> result) => (result = GetWasReleasedThisFramePointerPositions()).Exists();
@@ -29,6 +31,16 @@ namespace LCHFramework.Utilities
                 : Pen.current != null && Pen.current.tip.isPressed ? Pen.current
                 : Mouse.current != null && Mouse.current.leftButton.isPressed ? Mouse.current
                 : null;
+        
+        public static List<(Pointer, Vector2)> GetIsPressedThisFramePointerPositions()
+        {
+            var result = new List<(Pointer, Vector2)>();
+            if (Touchscreen.current != null && Touchscreen.current.touches.TryWhere(t => t.press.isPressed, out var touches)) result.AddRange(touches.Select(t => ((Pointer)Touchscreen.current, t.position.value)));
+            if (Pen.current != null && Pen.current.tip.isPressed) result.Add((Pen.current, Pen.current.position.value));
+            if (Mouse.current != null && Mouse.current.leftButton.isPressed) result.Add((Mouse.current, Mouse.current.position.value));
+            
+            return result;
+        }
         
         public static Pointer GetWasReleasedThisFramePointerOrNull()
             => Touchscreen.current != null && Touchscreen.current.touches.Any(t => t.press.wasReleasedThisFrame) ? Touchscreen.current 
