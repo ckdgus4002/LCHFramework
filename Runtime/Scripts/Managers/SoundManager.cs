@@ -82,6 +82,9 @@ namespace LCHFramework.Managers
                 _timeScale = value;
             }
         }
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         private static float _timeScale;
         
         
