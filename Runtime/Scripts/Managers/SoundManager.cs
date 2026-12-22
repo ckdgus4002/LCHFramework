@@ -37,7 +37,7 @@ namespace LCHFramework.Managers
         public AudioSource audioSource;
     }
     
-    public class SoundManager : SoundManager<SoundManager>
+    public partial class SoundManager : SoundManager<SoundManager>
     {
     }
     
