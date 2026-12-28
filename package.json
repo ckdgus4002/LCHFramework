@@ -3,7 +3,7 @@
   "displayName": "LCHFramework",
   "description": "LCHFramework.",
   "unity": "2023.1",
-  "version": "1.1.50",
+  "version": "1.1.51",
   "license": "GPL-3.0",
   "repository": {
     "type": "git",
@@ -21,7 +21,7 @@
     "com.neuecc.unirx": "7.1.0"
   },
   "author": {
-    "name": "Lee Changhyun",
+    "name": "LCH",
     "email": "ckdgus4002@gmail.com",
     "url": "https://github.com/ckdgus4002"
   }
