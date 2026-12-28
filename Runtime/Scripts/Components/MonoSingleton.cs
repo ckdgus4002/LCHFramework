@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using LCHFramework.Extensions;
 using LCHFramework.Managers;
+using LCHFramework.Utilities;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using LoadSceneMode = UnityEngine.SceneManagement.LoadSceneMode;
@@ -56,7 +57,7 @@ namespace LCHFramework.Components
 
             if (!UnityEngine.Application.isPlaying) return;
             
-            Singleton.EnsureInstance(this, instances.GetValueOrDefault(SingletonType), t => instances[SingletonType] = t, t => Destroy(t.DestroyTarget));
+            Singleton.EnsureInstance(this, instances.GetValueOrDefault(SingletonType), t => instances[SingletonType] = t, t => ObjectUtility.Destroy(t.DestroyTarget));
             
             var instance = instances.GetValueOrDefault(SingletonType);
             if (instance == this && IsDestroyNotMonoSingletonByType)
@@ -97,7 +98,7 @@ namespace LCHFramework.Components
                 .ForEach(t =>
                 {
                     Debug.Log($"Destroy Not Mono Singleton Type: {t.transform.GetPath()}");
-                    Destroy(t.gameObject);
+                    ObjectUtility.Destroy(t.gameObject);
                 });
     }
     

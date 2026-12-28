@@ -2,6 +2,7 @@
 
 using System;
 using LCHFramework.Components;
+using LCHFramework.Utilities;
 using UnityEngine;
 using Object = UnityEngine.Object;
 #if UNITY_6000_5_OR_NEWER
@@ -36,7 +37,7 @@ namespace LCHFramework.Managers
     
     public abstract class AbstractMonoSingleton : LCHMonoBehaviour, ISingleton
     {
-        protected virtual Object DestroyTarget => gameObject;
+        public virtual Object DestroyTarget => gameObject;
         
         protected virtual bool IsDontDestroyOnLoad => false;
         
@@ -53,7 +54,7 @@ namespace LCHFramework.Managers
         public static T Instance
         {
             get => _instance == null ? Instance = FindAnyObjectByType<T>() : _instance;
-            private set => Singleton.EnsureInstance(value, _instance, t => _instance = t, t => Destroy(t.DestroyTarget));
+            private set => Singleton.EnsureInstance(value, _instance, t => _instance = t, t => ObjectUtility.Destroy(t.DestroyTarget));
         }
         private static T _instance;
         

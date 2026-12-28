@@ -57,7 +57,7 @@ namespace LCHFramework.Components
             
             if (Application.RequestUserPermissionResult.Granted <= requestUserPermissionResult)
             {
-                if (recordingAudioClipOrNull != null) Destroy(recordingAudioClipOrNull);
+                if (recordingAudioClipOrNull != null) ObjectUtility.Destroy(recordingAudioClipOrNull);
                 recordingAudioClipOrNull = Microphone.Start(recordingDeviceName = GetRecordingDeviceName(), loop, lengthSec, SampleRate);
                 if (recordingAudioClipOrNull != null) await AwaitableUtility.WaitUntil(() => 0 < Microphone.GetPosition(recordingDeviceName));
             }
